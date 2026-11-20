@@ -43,7 +43,7 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
     -- State and Instruction Type Definitions
     --------------------------------------------------------------------------
-    TYPE instr IS (LW, SW, ADD, BEQ, NOP);
+    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP);
     TYPE instruction_type IS (U, J, I, S, B, R);
     TYPE state_type IS (
         RESET_INIT,
@@ -64,11 +64,26 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
     -- Opcode definitions
     --------------------------------------------------------------------------
-    CONSTANT OPCODE_LW  : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0000011";
+    -- MODIFIED:
+    CONSTANT OPCODE_LW, OPCODE_ADDI, OPCODE_SLLI, OPCODE_SRLI: STD_LOGIC_VECTOR(6 DOWNTO 0) := "0000011";
     CONSTANT OPCODE_SW  : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0100011";
-    CONSTANT OPCODE_ADD : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0110011";
-    CONSTANT OPCODE_BEQ : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1100011";
+    CONSTANT OPCODE_ADD, OPCODE_SUB, OPCODE_XORR : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0110011";
+    CONSTANT OPCODE_BEQ, OPCODE_BNE : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1100011";
+    
+    
+    -- WILL BE PERFORMING TEA (Tiny Encryption Algorithm) For PART 3, 
+    -- For the assembly program use the add immediate to add the delta.
+    -- The following instructions MUST BE IMPLEMENTED IN THE STATE MACHINE:
+        -- ADDI
+        -- SLLI
+        -- SRLI
+        -- SUB
+        -- XOR
+        -- BNE
+    -- These additions also covers PART 2! (Add 3 different instructions not currently supported)
 
+    -- END OF MODIFIED
+    
     TYPE imm_codes IS ARRAY (instruction_type) OF STD_LOGIC_VECTOR(2 DOWNTO 0);
     CONSTANT imm_code : imm_codes := (
         U => "000",
@@ -117,17 +132,23 @@ BEGIN
     --------------------------------------------------------------------------
     WITH op_code SELECT
         instruction <=
-            LW  WHEN OPCODE_LW,
-            SW  WHEN OPCODE_SW,
-            ADD WHEN OPCODE_ADD,
-            BEQ WHEN OPCODE_BEQ,
-            NOP WHEN OTHERS;
+            LW      WHEN OPCODE_LW,
+            SW      WHEN OPCODE_SW,
+            ADD     WHEN OPCODE_ADD,
+            BEQ     WHEN OPCODE_BEQ,
+            ADDI    WHEN OPCODE_ADDI,
+            SLLI    WHEN OPCODE_SLLI,
+            SRLI    WHEN OPCODE_SRLI,
+            SUB     WHEN OPCODE_SUB,
+            XORR    WHEN OPCODE_XORR,
+            BNE     WHEN OPCODE_BNE,
+            NOP     WHEN OTHERS;
 
     WITH op_code SELECT
         instr_type <=
-            I WHEN OPCODE_LW,
+            I WHEN OPCODE_LW OR OPCODE_SLLI OR OPCODE_SRLI OR OPCODE_ADDI,
             S WHEN OPCODE_SW,
-            B WHEN OPCODE_BEQ,
+            B WHEN OPCODE_BEQ OR OPCODE_BNE,
             R WHEN OTHERS;
 
     imm_sel_s <= imm_code(instr_type);
@@ -203,7 +224,34 @@ BEGIN
                         alu_ctrl_s   <= "101";
                         result_src_s <= "00";
                         pc_write_s <= zero_flag;
+                    -- MODIFIED
+                    -- NEW INSTRUCTION: XOR
+                    WHEN OPCODE_XOR =>
+                        next_state <= ALU_WB;   -- The next state will be the writeback state
+                        alu_src_a_s <= "10";    -- Need to use Register 1
+                        alu_src_b_s <= "00";    -- And Register 2
+                        alu_ctrl_s <= "011";    -- ALU Control Code for XOR is 011
+                        result_src_s <= "01";   -- We need the output from the ALU
+                        reg_write <= '1';       -- We need to write the result to a register
+                    
+                    -- NEW INSTRUCTION: SLLI    
+                    WHEN OPCODE_SLLI =>     
 
+                    -- NEW INSTRUCTION: SRLI    
+                    WHEN OPCODE_SRLI =>   
+
+                    -- NEW INSTRUCTION: ADDI    
+                    WHEN OPCODE_ADDI =>   
+
+                    -- NEW INSTRUCTION: SUB    
+                    WHEN OPCODE_SUB =>
+                    
+                    -- NEW INSTRUCTION: BNE    
+                    WHEN OPCODE_BNE =>   
+                
+                
+                        
+                    -- END OF MODIFIED
                     WHEN OTHERS =>
                         NULL;
                 END CASE;
