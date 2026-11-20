@@ -48,7 +48,7 @@ BEGIN
 ------------------------------------------------------------------------
 -- FETCH BLOCK
 ------------------------------------------------------------------------
-    dp_pc_adder : ENTITY work.adder_32(structural)
+    dp_pc_adder : ENTITY work.adder_32(Behavioral)
         PORT MAP(
             op_a => pc,
             op_b => x"00000004",
