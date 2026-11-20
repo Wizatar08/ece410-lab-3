@@ -32,12 +32,37 @@ use IEEE.STD_LOGIC_1164.ALL;
 --use UNISIM.VComponents.all;
 
 entity combined_memory_tb is
---  Port ( );
 end combined_memory_tb;
 
 architecture Behavioral of combined_memory_tb is
-
+    signal clock_period : time := 10ns;
+    signal clock : std_logic := '0';
+    signal write_en : std_logic := '0';
+    signal address : std_logic_vector(31 downto 0) := x"00000000";
+    signal write_data : std_logic_vector(31 downto 0) := x"00000000";
+    signal data : std_logic_vector(31 downto 0) := x"00000000";
 begin
 
+    memory : entity work.combined_mem(rtl)
+        port map(
+            clock => clock, write_en => write_en, address => address, write_data => write_data, data => data
+        );
+        
+    process 
+begin
+        clock <= not(clock);
+        wait for clock_period/2;
+    end process;
+    
+    process begin
+        write_en <= '0';
+        address <= x"00000104";
+        
+        wait for 3*clock_period/4;
+        
+        
+        
+        
+    end process;
 
 end Behavioral;

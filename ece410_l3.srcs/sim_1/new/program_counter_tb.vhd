@@ -19,50 +19,42 @@ architecture Behavioral of program_counter_tb is
     signal clk_period : time := 10 ns;
     signal clk : std_logic := '1';
     
+    signal write_en : std_logic := '0';
     signal pc_next : std_logic_vector(31 downto 0);
-    signal pc_out_tb : std_logic_vector(31 downto 0);  
+    signal pc_out : std_logic_vector(31 downto 0);  
     
-    begin
+begin
 
-        pc : entity work.program_counter(Behavioral)
-             port map (clock => clk, pc_next => pc_next, pc_out => pc_out_tb);
+    pc : entity work.pc(Behavioral)
+         port map (clock => clk, write_en => write_en, pc_next => pc_next, pc_out => pc_out);
 
-        clk_process : process 
-            begin
-                clk <= not(clk);
-                wait for clk_period/2;
-        end process clk_process;
+    clk_process : process 
+        begin
+            clk <= not(clk);
+            wait for clk_period/2;
+    end process clk_process;
+    
+    process begin
         
-        testing : process
-            begin
-                
-                report "TV1";
-                pc_next <= x"F3F3F3F0";
-                assert pc_out_tb = x"F3F3F3F4"
-                report "Ur mother"
-                severity error;
-                
-                wait for clk_period;
-                
-                report "TV2";
-                pc_next <= x"F3F3F3F4";
-                assert pc_out_tb = x"F3F3F3F8"
-                report "Ur mother"
-                severity error;
-                
-                wait for clk_period;
-                
-                report "TV3";
-                pc_next <= x"F3F3F3F8";
-                assert pc_out_tb = x"F3F3F3FC"
-                report "Ur mother"
-                severity error;
-                
-                wait;
-                
-                
-                
-                
-        end process testing;
+        write_en <= '1';
+        pc_next <= x"00001000";
+        wait for 3*clk_period/4;
+        
+        assert pc_out = x"00001000" report "Next address should be 00001000" severity error;
+        
+        pc_next <= x"00FF00FF";
+        write_en <= '0';
+        wait for clk_period;
+        
+        assert pc_out = x"00001000" report "Next address should stay at 00001000" severity error;
+        
+        write_en <= '1';
+        wait for clk_period;
+        assert pc_out = x"00FF00FF" report "Next address should stay at 00FF00FF" severity error;
+        
+        wait;
+            
+            
+    end process;
 
 end Behavioral;
