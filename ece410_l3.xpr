@@ -60,7 +60,7 @@
     <Option Name="IPUserFilesDir" Val="$PIPUSERFILESDIR"/>
     <Option Name="IPStaticSourceDir" Val="$PIPUSERFILESDIR/ipstatic"/>
     <Option Name="EnableBDX" Val="FALSE"/>
-    <Option Name="WTXSimLaunchSim" Val="91"/>
+    <Option Name="WTXSimLaunchSim" Val="92"/>
     <Option Name="WTModelSimLaunchSim" Val="0"/>
     <Option Name="WTQuestaLaunchSim" Val="0"/>
     <Option Name="WTIesLaunchSim" Val="0"/>
@@ -137,14 +137,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/program_counter.vhdl">
-        <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/program_counter.vhdl"/>
-          <Attr Name="ImportTime" Val="1793994181"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/register_file.vhdl">
         <FileInfo>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/register_file.vhdl"/>
@@ -153,17 +145,25 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/single_cycle_controller.vhdl">
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/tri_state_buffer.vhd">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_controller.vhdl"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/tri_state_buffer.vhd"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/tri_state_buffer.vhd">
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/program_counter.vhdl">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/tri_state_buffer.vhd"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/program_counter.vhdl"/>
+          <Attr Name="ImportTime" Val="1793994181"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/single_cycle_controller.vhdl">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_controller.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -181,6 +181,78 @@
         <FileInfo>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_riscv.vhd"/>
           <Attr Name="ImportTime" Val="1793994181"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/multi_cycle_controller.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/multi_cycle_controller.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/multi_cycle_riscv_tb.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/multi_cycle_riscv_tb.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/multi_cycle_datapath.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/multi_cycle_datapath.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/register_32.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/register_32.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/combined_memory.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/combined_memory.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/multi_cycle_riscv.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/multi_cycle_riscv.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/mux_3to1.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/mux_3to1.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part2_resources/program_counter.vhdl">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../lab3_athome/lab3_part2_resources/program_counter.vhdl"/>
+          <Attr Name="ImportTime" Val="1793932364"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
