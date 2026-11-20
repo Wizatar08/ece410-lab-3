@@ -36,7 +36,7 @@ END ENTITY;
 
 ARCHITECTURE structural OF lw_sw_datapath IS
 
-    SIGNAL pc, pc_next, pc_p4, pc_branch    : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL pc, pc_next, pc_p4, pc_branch        : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
     SIGNAL instruction, imm_ext, alu_result     : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
     SIGNAL rs1_data, rs2_data, rd_data          : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
     SIGNAL result_mux_o                         : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');

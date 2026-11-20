@@ -67,7 +67,7 @@ ARCHITECTURE Behavioral OF controller IS
     CONSTANT CTRL_NOP : STD_LOGIC_VECTOR(9 DOWNTO 0) := "0000000000";
     -- BEGIN MODIFIED:
     CONSTANT CTRL_BEQ : STD_LOGIC_VECTOR(9 DOWNTO 0) := "0000101101";
-    -- CTRL BEQ Description
+    -- CTRL BEQ Description:
     -- [9] Not using ALU going into Data Memory so set to '0'
     -- [8] Need to use ALU select to update PC so set to '0'
     -- [7] Were writing to the PC register so enable write with '0'
@@ -112,26 +112,9 @@ BEGIN
                         -- Zero flag is immediately updated from controller outputs, combinational logic
                         -- If the zero flag is raised then we know the rs1 and rs2 data is equal so we branch
                         pc_select <= zero_flag;
-                    
-                    -- BNE Instruction
-                    WHEN "001" =>
-                    
-                    -- BLT Instruction
-                    WHEN "100" =>
-                    
-                    -- BGE Instruction
-                    WHEN "101" =>
-                    
-                    -- BLTU Instruction
-                    WHEN "110" =>
-                    
-                    -- BGEU Instruction
-                    WHEN "111" =>
-                    
-                    
-                    
+                        
                     WHEN OTHERS =>
-                    
+
                 END CASE;
             
             -- END MODIFIED

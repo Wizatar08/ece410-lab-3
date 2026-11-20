@@ -29,7 +29,7 @@ BEGIN
     PROCESS (clock)
     BEGIN
         IF rising_edge(clock) THEN
-            pc_reg <= std_logic_vector(unsigned(pc_next) + 4);
+            pc_reg <= std_logic_vector(unsigned(pc_next));
         END IF;
     END PROCESS;
 

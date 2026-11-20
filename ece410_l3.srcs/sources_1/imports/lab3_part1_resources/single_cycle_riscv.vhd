@@ -36,6 +36,7 @@ ARCHITECTURE Structural OF single_cycle_riscv IS
     SIGNAL opcode                           : STD_LOGIC_VECTOR(6 DOWNTO 0);
     -- BEGIN MODIFIED:
     SIGNAL tristate_enable                  : STD_LOGIC;
+    SIGNAL pc_select                        : STD_LOGIC;
     -- END MODIFIED
 
 BEGIN
@@ -68,7 +69,7 @@ BEGIN
             funct3      => funct3,
             funct7      => funct7,
             
-            pc_select       => pc_select
+            pc_select       => pc_select,
             alu_select      => alu_select,
             result_select   => result_select,
             mem_write       => mem_write,

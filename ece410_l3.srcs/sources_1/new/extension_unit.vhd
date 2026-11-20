@@ -58,7 +58,7 @@ architecture Behavioral of ext_unit is
                 when J_TYPE =>
                     imm_ext <= (31 downto 21 => sign_bit_int) & instr(24) & instr(12 downto 5) & instr(13) & instr(23 downto 14) & '0';
                 when others =>
-                    imm_ext <= (others => '1');
+                    imm_ext <= (others => '0');
             END CASE;
             sign_bit <= sign_bit_int;
             

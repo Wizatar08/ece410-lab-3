@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="68" Path="C:/Users/kiyos/Desktop/ece410-lab-3/ece410_l3.xpr">
+<Project Product="Vivado" Version="7" Minor="68" Path="C:/Vivado_Projects/ECE_410/ece410-lab-3/ece410_l3.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="de60558b86444afb933635a0510026c9"/>
@@ -60,7 +60,7 @@
     <Option Name="IPUserFilesDir" Val="$PIPUSERFILESDIR"/>
     <Option Name="IPStaticSourceDir" Val="$PIPUSERFILESDIR/ipstatic"/>
     <Option Name="EnableBDX" Val="FALSE"/>
-    <Option Name="WTXSimLaunchSim" Val="48"/>
+    <Option Name="WTXSimLaunchSim" Val="39"/>
     <Option Name="WTModelSimLaunchSim" Val="0"/>
     <Option Name="WTQuestaLaunchSim" Val="0"/>
     <Option Name="WTIesLaunchSim" Val="0"/>
@@ -91,17 +91,8 @@
   <FileSets Version="1" Minor="32">
     <FileSet Name="sources_1" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
       <Filter Type="Srcs"/>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/program_counter.vhdl">
-        <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/program_counter.vhdl"/>
-          <Attr Name="ImportTime" Val="1793994181"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/adder_32.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/adder_32.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -110,16 +101,28 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/alu.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/alu.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/data_memory.vhdl">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/data_memory.vhdl"/>
+          <Attr Name="ImportTime" Val="1793994181"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/extension_unit.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/instruction_memory.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/instruction_memory.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -128,8 +131,15 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/mux_2to1.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/mux_2to1.vhdl"/>
+          <Attr Name="ImportTime" Val="1793994181"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/program_counter.vhdl">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/program_counter.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -137,26 +147,7 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/register_file.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/register_file.vhdl"/>
-          <Attr Name="ImportTime" Val="1793994181"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/tri_state_buffer.vhd">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/tri_state_buffer.vhd"/>
-          <Attr Name="ImportTime" Val="1793994181"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/data_memory.vhdl">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/data_memory.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -164,8 +155,15 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/single_cycle_controller.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_controller.vhdl"/>
+          <Attr Name="ImportTime" Val="1793994181"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/tri_state_buffer.vhd">
+        <FileInfo>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/tri_state_buffer.vhd"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -173,7 +171,6 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/single_cycle_datapath.vhdl">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_datapath.vhdl"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -182,23 +179,15 @@
       </File>
       <File Path="$PSRCDIR/sources_1/imports/lab3_part1_resources/single_cycle_riscv.vhd">
         <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_riscv.vhd"/>
           <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PSRCDIR/sources_1/new/extension_unit.vhd">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="program_counter"/>
+        <Option Name="TopModule" Val="single_cycle_riscv"/>
       </Config>
     </FileSet>
     <FileSet Name="constrs_1" Type="Constrs" RelSrcDir="$PSRCDIR/constrs_1" RelGenDir="$PGENDIR/constrs_1">
@@ -209,15 +198,10 @@
     </FileSet>
     <FileSet Name="sim_1" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_1" RelGenDir="$PGENDIR/sim_1">
       <Filter Type="Srcs"/>
-      <File Path="$PSRCDIR/sim_1/new/single_cycle_riscv_tb.vhd">
+      <File Path="$PSRCDIR/sim_1/imports/lab3_part1_resources/single_cycle_riscv_tb.vhd">
         <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sim_1/new/program_counter_tb.vhd">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_riscv_tb.vhd"/>
+          <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
@@ -250,6 +234,13 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sim_1/new/program_counter_tb.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sim_1/imports/lab3_part1_resources/extend_unit_tb.vhdl">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
@@ -269,15 +260,6 @@
       <File Path="$PSRCDIR/sim_1/new/tri_state_buffer_tb.vhd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sim_1/imports/lab3_part1_resources/single_cycle_riscv_tb.vhd">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="$PPRDIR/../Downloads/lab3_part1_resources/single_cycle_riscv_tb.vhd"/>
-          <Attr Name="ImportTime" Val="1793994181"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
