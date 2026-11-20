@@ -42,37 +42,40 @@ BEGIN
 
     datapath : ENTITY work.lw_sw_datapath(structural)
         PORT MAP(
-            clock       => clock,
             -- TODO: complete datapath port connections
-            mem_write => mem_write,
-            reg_write => reg_write,
-            alu_select => alu_select,
-            result_select => result_select,
+            clock           => clock,
+            mem_write       => mem_write,
+            reg_write       => reg_write,
+            alu_select      => alu_select,
+            result_select   => result_select,
             tristate_enable => tristate_enable,
-            imm_sel => imm_sel,
-            alu_op => alu_op,
-            opcode => opcode,
-            funct3 => funct3,
-            funct7 => funct7,
-            zero_flag => zero_flag,
-            -- End of modified
-            out_data   => out_data
+            imm_sel         => imm_sel,
+            alu_op          => alu_op,
+            pc_select       => pc_select,
+            
+            opcode      => opcode,
+            funct3      => funct3,
+            funct7      => funct7,
+            zero_flag   => zero_flag,
+            out_data    => out_data
         );
 
     control_unit : ENTITY work.controller(behavioral)
         PORT MAP(
-            zero_flag   => zero_flag,
             -- TODO: complete controller port connections
-            opcode => opcode,
-            funct3 => funct3,
-            funct7 => funct7,
-            alu_select => alu_select,
-            result_select => result_select,
-            mem_write => mem_write,
-            reg_write => reg_write,
+            zero_flag   => zero_flag,
+            opcode      => opcode,
+            funct3      => funct3,
+            funct7      => funct7,
+            
+            pc_select       => pc_select
+            alu_select      => alu_select,
+            result_select   => result_select,
+            mem_write       => mem_write,
+            reg_write       => reg_write,
             tristate_enable => tristate_enable,
-            imm_sel => imm_sel,
-            alu_op => alu_op
+            imm_sel         => imm_sel,
+            alu_op          => alu_op
             -- End of modified
         );
 END Structural;

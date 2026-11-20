@@ -16,29 +16,31 @@ USE IEEE.NUMERIC_STD.ALL;
 
 ENTITY lw_sw_datapath IS
     PORT (
-        clock       : IN STD_LOGIC;
-        mem_write   : IN STD_LOGIC;
-        reg_write   : IN STD_LOGIC;
-        alu_select  : IN STD_LOGIC;
-        result_select : IN STD_LOGIC;
+        clock           : IN STD_LOGIC;
+        mem_write       : IN STD_LOGIC;
+        reg_write       : IN STD_LOGIC;
+        alu_select      : IN STD_LOGIC;
+        result_select   : IN STD_LOGIC;
         tristate_enable : IN STD_LOGIC;
-        imm_sel      : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-        alu_op     : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-        opcode      : OUT STD_LOGIC_VECTOR(6 DOWNTO 0);
-        funct3      : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
-        funct7      : OUT STD_LOGIC;
-        zero_flag   : OUT STD_LOGIC;
-        out_data   : OUT STD_LOGIC_VECTOR(31 DOWNTO 0)
+        imm_sel         : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+        alu_op          : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
+        pc_select       : IN STD_LOGIC; -- Modified, 0 if continue with sequencial PC or 1 for branching PC
+        
+        opcode          : OUT STD_LOGIC_VECTOR(6 DOWNTO 0);
+        funct3          : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+        funct7          : OUT STD_LOGIC;
+        zero_flag       : OUT STD_LOGIC;
+        out_data        : OUT STD_LOGIC_VECTOR(31 DOWNTO 0)
     );
 END ENTITY;
 
 ARCHITECTURE structural OF lw_sw_datapath IS
 
-    SIGNAL pc, pc_next                      : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL instruction, imm_ext, alu_result : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL rs1_data, rs2_data, rd_data      : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL result_mux_o                     : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL alu_mux_o                        : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL pc, pc_next, pc_p4, pc_branch    : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL instruction, imm_ext, alu_result     : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL rs1_data, rs2_data, rd_data          : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL result_mux_o                         : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL alu_mux_o                            : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
 
 BEGIN
     opcode   <= instruction(6 DOWNTO 0);
@@ -52,7 +54,7 @@ BEGIN
         PORT MAP(
             op_a => pc,
             op_b => x"00000004",
-            sum    => pc_next
+            sum  => pc_p4
         );
     
     dp_pc : ENTITY work.program_counter(Behavioral)
@@ -67,6 +69,24 @@ BEGIN
             address => pc,
             data    => instruction
         );
+
+    -- MODIFIED
+    
+    dp_pc_branch : ENTITY work.adder_32(Behavioral)
+        PORT MAP (
+            op_a    => pc,
+            op_b    => imm_ext,
+            sum     => pc_branch
+        );
+        
+    dp_pc_select : ENTITY work.mux_2to1(behavioral)
+        PORT MAP(
+            in0     => pc_p4,       -- Branch not taken, PC + 4
+            in1     => pc_branch,   -- Branch taken
+            out_y   => pc_next,
+            sel     => pc_select
+        );
+    -- END OF MODIFIED
 
 ------------------------------------------------------------------------
 -- DECODE BLOCK
@@ -90,11 +110,11 @@ BEGIN
     
     
     dp_ext_unit : ENTITY work.ext_unit(Behavioral)
-                  PORT MAP (
-                    instr => instruction(31 downto 7),
-                    imm_sel => imm_sel,
-                    imm_ext => imm_ext
-                  );
+        PORT MAP (
+            instr   => instruction(31 downto 7),
+            imm_sel => imm_sel,
+            imm_ext => imm_ext
+        );
 
 ------------------------------------------------------------------------
 -- EXECUTE & MEMORY BLOCK
@@ -138,9 +158,9 @@ BEGIN
 
     dp_tri_state_buffer: ENTITY work.tri_state_buffer(Behavioral)
         PORT MAP(
-            output_en => tristate_enable,
-            buffer_input => result_mux_o,
-            buffer_output=> out_data
+            output_en       => tristate_enable,
+            buffer_input    => result_mux_o,
+            buffer_output   => out_data
         );
 
 END structural;
