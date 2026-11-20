@@ -41,10 +41,10 @@ architecture Behavioral of single_cycle_riscv_tb is
     SIGNAL out_data     : STD_LOGIC_VECTOR(31 DOWNTO 0) := x"00000000";
 begin
 
---    single_cycle_system : entity work.single_cycle_riscv(Structural)
---        port map (
---            clock => clock, out_data => out_data
---        );
+    single_cycle_system : entity work.single_cycle_riscv(Structural)
+        port map (
+            clock => clock, out_data => out_data
+        );
 
     process begin
         clock <= not(clock);

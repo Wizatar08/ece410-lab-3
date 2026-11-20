@@ -45,8 +45,6 @@ architecture Behavioral of ext_unit is
             CASE imm_sel IS
 --                when "000" =>
 --                    imm_ext <= (others => '0');
---                when "001" =>
---                    imm_ext <= instr(24 downto 5) & (11 downto 0 => '0');
                 when I_TYPE =>
                     imm_ext <= (31 downto 12 => sign_bit_int) & instr(24 downto 13);
                 when U_TYPE =>
@@ -58,7 +56,7 @@ architecture Behavioral of ext_unit is
                 when J_TYPE =>
                     imm_ext <= (31 downto 21 => sign_bit_int) & instr(24) & instr(12 downto 5) & instr(13) & instr(23 downto 14) & '0';
                 when others =>
-                    imm_ext <= (others => '1');
+                    imm_ext <= (others => '0');
             END CASE;
             sign_bit <= sign_bit_int;
             

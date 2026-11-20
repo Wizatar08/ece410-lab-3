@@ -30,7 +30,7 @@ ARCHITECTURE rtl OF data_mem IS
     SIGNAL RAM : memory_data := (
         -- Test values (little-endian)
         4 => x"78", 5 => x"56", 6 => x"34", 7 => x"12",     -- Address 4: 0x12345678
-        8 => x"EF", 9 => x"BE", 10 => x"AD", 11 => x"DE",   -- Address 8: 0xDEADBEEF
+        8 => x"EF", 9 => x"BE", 10 => x"AD", 11 => x"DE",   -- Address 8: 0xDEADBEEF 0x12345678
         12 => x"11", 13 => x"11", 14 => x"11", 15 => x"11", -- Address 12: 0x11111111
         OTHERS => (OTHERS => '0')
 
