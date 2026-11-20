@@ -115,7 +115,7 @@ BEGIN
             rd_we    => reg_write
         );
 
-    dp_imm_ext : ENTITY work.extend_unit(behavioral)
+    dp_imm_ext : ENTITY work.ext_unit(behavioral)
         PORT MAP(
             instr   => instruction(31 DOWNTO 7),
             imm_sel => imm_sel,
