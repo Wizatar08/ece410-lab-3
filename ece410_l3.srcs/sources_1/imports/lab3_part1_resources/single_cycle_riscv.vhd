@@ -22,18 +22,21 @@ ENTITY single_cycle_riscv IS
 END ENTITY;
 
 ARCHITECTURE Structural OF single_cycle_riscv IS
-    SIGNAL zero_flag                       : STD_LOGIC                     := '0';
-    SIGNAL pc, pc_next                     : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL zero_flag                        : STD_LOGIC                     := '0';
+    SIGNAL pc, pc_next                      : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
     SIGNAL instruction, imm_ext, alu_result : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL rs1_data, rs2_data, rd_data     : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
-    SIGNAL mem_write                         : STD_LOGIC;
-    SIGNAL reg_write                         : STD_LOGIC;
-    SIGNAL funct7                          : STD_LOGIC;
-    SIGNAL alu_select, result_select                : STD_LOGIC;
-    SIGNAL funct3                          : STD_LOGIC_VECTOR(2 DOWNTO 0);
+    SIGNAL rs1_data, rs2_data, rd_data      : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL mem_write                        : STD_LOGIC;
+    SIGNAL reg_write                        : STD_LOGIC;
+    SIGNAL funct7                           : STD_LOGIC;
+    SIGNAL alu_select, result_select        : STD_LOGIC;
+    SIGNAL funct3                           : STD_LOGIC_VECTOR(2 DOWNTO 0);
     SIGNAL imm_sel                          : STD_LOGIC_VECTOR(2 DOWNTO 0);
-    SIGNAL alu_op                         : STD_LOGIC_VECTOR(2 DOWNTO 0);
-    SIGNAL opcode                          : STD_LOGIC_VECTOR(6 DOWNTO 0);
+    SIGNAL alu_op                           : STD_LOGIC_VECTOR(2 DOWNTO 0);
+    SIGNAL opcode                           : STD_LOGIC_VECTOR(6 DOWNTO 0);
+    -- BEGIN MODIFIED:
+    SIGNAL tristate_enable                  : STD_LOGIC;
+    -- END MODIFIED
 
 BEGIN
 
@@ -41,6 +44,18 @@ BEGIN
         PORT MAP(
             clock       => clock,
             -- TODO: complete datapath port connections
+            mem_write => mem_write,
+            reg_write => reg_write,
+            alu_select => alu_select,
+            result_select => result_select,
+            tristate_enable => tristate_enable,
+            imm_sel => imm_sel,
+            alu_op => alu_op,
+            opcode => opcode,
+            funct3 => funct3,
+            funct7 => funct7,
+            zero_flag => zero_flag,
+            -- End of modified
             out_data   => out_data
         );
 
@@ -48,5 +63,16 @@ BEGIN
         PORT MAP(
             zero_flag   => zero_flag,
             -- TODO: complete controller port connections
+            opcode => opcode,
+            funct3 => funct3,
+            funct7 => funct7,
+            alu_select => alu_select,
+            result_select => result_select,
+            mem_write => mem_write,
+            reg_write => reg_write,
+            tristate_enable => tristate_enable,
+            imm_sel => imm_sel,
+            alu_op => alu_op
+            -- End of modified
         );
 END Structural;

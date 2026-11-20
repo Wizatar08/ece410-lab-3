@@ -51,15 +51,30 @@ ARCHITECTURE Behavioral OF controller IS
     SIGNAL aux          : STD_LOGIC_VECTOR(10 DOWNTO 0);
 
     -- Instruction opcodes. add new values for each instruction
-    CONSTANT OPCODE_LW  : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0000011";
-    CONSTANT OPCODE_SW  : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0100011";
-    CONSTANT OPCODE_ADD : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0110011";
+    CONSTANT OPCODE_LW      : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0000011";
+    CONSTANT OPCODE_SW      : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0100011";
+    CONSTANT OPCODE_ADD     : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "0110011";
+    -- BGEIN MODIFIED:
+    CONSTANT OPCODE_BRANCH  : STD_LOGIC_VECTOR(6 DOWNTO 0)  := "1100011";
+    -- END MODIFIED
 
     -- Control signals per instruction
     CONSTANT CTRL_LW  : STD_LOGIC_VECTOR(9 DOWNTO 0) := "1110010100";
     CONSTANT CTRL_SW  : STD_LOGIC_VECTOR(9 DOWNTO 0) := "1101100100";
     CONSTANT CTRL_ADD : STD_LOGIC_VECTOR(9 DOWNTO 0) := "0010011100";
     CONSTANT CTRL_NOP : STD_LOGIC_VECTOR(9 DOWNTO 0) := "0000000000";
+    -- BEGIN MODIFIED:
+    CONSTANT CTRL_BEQ : STD_LOGIC_VECTOR(9 DOWNTO 0) := "1010101100";
+    -- CTRL BEQ Description
+    -- [9] Use immediate in branching so set to '1'
+    -- [8] Need to use ALU select to update PC so set to '0'
+    -- [7] Were writing to the PC register so enable write with '1'
+    -- [6] Were not using memory so dont enable with '0'
+    -- [5:3] Were using a B type so "101" (See ext_unit architecture)
+    -- [2:0] The ALU should be adding the PC to the immediate so "100"
+    
+    
+    -- END MODIFIED
 
 BEGIN
     tristate_enable <= '1';
@@ -81,6 +96,38 @@ BEGIN
                     instr <= ADD;
                     controls <= CTRL_ADD;
                 END IF;
+            -- BEGIN MODIFIED:
+            WHEN OPCODE_BRANCH => 
+                
+                CASE funct3 IS
+                
+                    -- BEQ Instruction
+                    WHEN "000" =>
+                        
+                    
+                    -- BNE Instruction
+                    WHEN "001" =>
+                    
+                    -- BLT Instruction
+                    WHEN "100" =>
+                    
+                    -- BGE Instruction
+                    WHEN "101" =>
+                    
+                    -- BLTU Instruction
+                    WHEN "110" =>
+                    
+                    -- BGEU Instruction
+                    WHEN "111" =>
+                    
+                    
+                    
+                    
+                    
+                END CASE;
+            
+            -- END MODIFIED
+                
             WHEN OTHERS =>
                 instr <= NOP;
                 controls <= CTRL_NOP;

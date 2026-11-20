@@ -74,9 +74,9 @@ BEGIN
     dp_regfile : ENTITY work.register_file(behavioral)
         PORT MAP(
             clock    => clock,
-            rs1_addr => rs1_addr,
-            rs2_addr => rs2_addr,
-            rd_addr  => rd_addr,
+            rs1_addr => instruction(19 downto 15),
+            rs2_addr => instruction(24 downto 20),
+            rd_addr  => instruction(11 downto 7),
             rd_data  => result_mux_o,
             rs1_data => rs1_data,
             rs2_data => rs2_data,
@@ -87,6 +87,14 @@ BEGIN
     --       Connect it to the <dp_7> 'instruction[31:7]' input,
     --       the imm_sel 'imm_sel' control signal, and drive
     --       the <dp_9> 'imm_ext' output.
+    
+    
+    dp_ext_unit : ENTITY work.ext_unit(Behavioral)
+                  PORT MAP (
+                    instr => instruction(31 downto 7),
+                    imm_sel => imm_sel,
+                    imm_ext => imm_ext
+                  );
 
 ------------------------------------------------------------------------
 -- EXECUTE & MEMORY BLOCK
