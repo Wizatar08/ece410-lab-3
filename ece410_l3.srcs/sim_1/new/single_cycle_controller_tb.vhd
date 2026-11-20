@@ -1,38 +1,19 @@
 ----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
+-- Company: University Of Alberta
+-- Engineer: Matthew Chin (1799891), Kiyoshi Jim (1806660)
 -- 
--- Create Date: 11/20/2026 10:06:40 AM
--- Design Name: 
--- Module Name: single_cycle_controller_tb - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
+-- Create Date: 11/20/2026 10:29:21 AM
+-- Design Name:  Single Cycle RISC-V Controller Testbench
+-- Module Name: - single_cycle_controller_tb Behavioral
+-- Project Name: ECE 410 Lab 3 - Part 1
 ----------------------------------------------------------------------------------
 
 
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
-
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
+use IEEE.NUMERIC_STD.ALL;
 
 entity single_cycle_controller_tb is
---  Port ( );
 end single_cycle_controller_tb;
 
 architecture Behavioral of single_cycle_controller_tb is

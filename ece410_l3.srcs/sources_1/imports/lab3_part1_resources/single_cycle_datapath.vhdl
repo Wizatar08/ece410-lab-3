@@ -30,7 +30,13 @@ ENTITY lw_sw_datapath IS
         funct3          : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
         funct7          : OUT STD_LOGIC;
         zero_flag       : OUT STD_LOGIC;
-        out_data        : OUT STD_LOGIC_VECTOR(31 DOWNTO 0)
+        out_data        : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+        
+        -- MODIFIED
+        pc_out, pc_next_out, pc_p4_out, pc_branch_out       : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+        instruction_out, imm_ext_out, alu_result_out    : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+        rs1_data_out, rs2_data_out, rd_data_out         : OUT STD_LOGIC_VECTOR(31 DOWNTO 0)
+        
     );
 END ENTITY;
 
@@ -46,7 +52,17 @@ BEGIN
     opcode   <= instruction(6 DOWNTO 0);
     funct3   <= instruction(14 DOWNTO 12);
     funct7   <= instruction(30);
-
+    
+    pc_out          <= pc;
+    pc_next_out     <= pc_next;
+    pc_p4_out       <= pc_p4;
+    pc_branch_out   <= pc_branch;
+    instruction_out <= instruction;
+    imm_ext_out     <= imm_ext;
+    alu_result_out  <= alu_result;
+    rs1_data_out    <= rs1_data;
+    rs2_data_out    <= rs2_data;
+    rd_data_out     <= rd_data;
 ------------------------------------------------------------------------
 -- FETCH BLOCK
 ------------------------------------------------------------------------
