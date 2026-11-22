@@ -64,12 +64,12 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
     -- Opcode definitions
     --------------------------------------------------------------------------
-    -- MODIFIED:
-    CONSTANT OPCODE_LW, OPCODE_ADDI, OPCODE_SLLI, OPCODE_SRLI: STD_LOGIC_VECTOR(6 DOWNTO 0) := "0000011";
-    CONSTANT OPCODE_SW  : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0100011";
-    CONSTANT OPCODE_ADD, OPCODE_SUB, OPCODE_XORR : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0110011";
-    CONSTANT OPCODE_BEQ, OPCODE_BNE : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1100011";
-    
+    -- MODIFIED SECTION:
+    CONSTANT OPCODE_LW      : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0000011";
+    CONSTANT OPCODE_SW      : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0100011";
+    CONSTANT OPCODE_RTYPE   : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0110011";
+    CONSTANT OPCODE_BRANCH  : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1100011";
+    CONSTANT OPCODE_IMM     : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0010011";
     
     -- WILL BE PERFORMING TEA (Tiny Encryption Algorithm) For PART 3, 
     -- For the assembly program use the add immediate to add the delta.
@@ -130,25 +130,57 @@ BEGIN
     --------------------------------------------------------------------------
     -- Instruction decoding and immediate selection
     --------------------------------------------------------------------------
-    WITH op_code SELECT
-        instruction <=
-            LW      WHEN OPCODE_LW,
-            SW      WHEN OPCODE_SW,
-            ADD     WHEN OPCODE_ADD,
-            BEQ     WHEN OPCODE_BEQ,
-            ADDI    WHEN OPCODE_ADDI,
-            SLLI    WHEN OPCODE_SLLI,
-            SRLI    WHEN OPCODE_SRLI,
-            SUB     WHEN OPCODE_SUB,
-            XORR    WHEN OPCODE_XORR,
-            BNE     WHEN OPCODE_BNE,
-            NOP     WHEN OTHERS;
+    PROCESS (op_code, funct3, funct7_bit5)
+    BEGIN
+        instruction <= NOP;
+        
+        CASE op_code IS
+        
+            WHEN OPCODE_LW =>
+                instruction <= LW;
+                
+            WHEN OPCODE_SW =>
+                instruction <= SW;
+            
+            WHEN OPCODE_IMM =>
+                CASE funct3 IS
+                    WHEN "000" => instruction <= ADDI;
+                    WHEN "001" => instruction <= SLLI;
+                    WHEN "101" => instruction <= SRLI;
+                    WHEN OTHERS => instruction <= NOP;
+                END CASE;
+                
+            WHEN OPCODE_RTYPE =>
+                CASE funct3 IS
+                    WHEN "000" =>
+                        IF funct7_bit5 = '0' THEN
+                            instruction <= ADD;
+                        ELSE
+                            instruction <= SUB;
+                        END IF;
+                    WHEN "100" => instruction <= XORR;
+                    WHEN OTHERS => instruction <= NOP;
+                END CASE;
+            
+            WHEN OPCODE_BRANCH =>
+                IF funct3 = "000" THEN
+                    instruction <= BEQ;
+                ELSE
+                    instruction <= BNE;
+                END IF;
+            
+            WHEN OTHERS =>
+                instruction <= NOP;
+                
+        END CASE;    
+    END PROCESS;
+
 
     WITH op_code SELECT
         instr_type <=
-            I WHEN OPCODE_LW OR OPCODE_SLLI OR OPCODE_SRLI OR OPCODE_ADDI,
+            I WHEN OPCODE_LW | OPCODE_IMM,
             S WHEN OPCODE_SW,
-            B WHEN OPCODE_BEQ OR OPCODE_BNE,
+            B WHEN OPCODE_BRANCH,
             R WHEN OTHERS;
 
     imm_sel_s <= imm_code(instr_type);
@@ -198,60 +230,95 @@ BEGIN
                 ir_write_s   <= '1';
                 pc_write_s   <= '1';
 
+            -- We prep all the signals for the decode stage here.
             WHEN FETCH =>
                 next_state   <= DECODE;
-                IF op_code = OPCODE_BEQ THEN
-                    alu_src_a_s  <= "00";
-                    alu_src_b_s  <= "01";
+                -- Have the ALU calculate the branching address in case we need to branch
+                IF instruction = BEQ OR instruction = BNE THEN
+                    alu_src_a_s  <= "00"; -- Use the old PC value
+                    alu_src_b_s  <= "01"; -- Use the immediate value
+                    -- Will be stored in the ALUs register
                 END IF;
-
+            
+            -- We prep all the signals for the execution stage here.
             WHEN DECODE =>
-                CASE op_code IS
-                    WHEN OPCODE_LW | OPCODE_SW =>
+                CASE instruction IS
+                    WHEN LW | SW =>
                         next_state   <= MEM_ADR;
                         alu_src_a_s  <= "10";
                         alu_src_b_s  <= "01";
                         result_src_s <= "00";
-
-                    WHEN OPCODE_ADD =>
-                        next_state   <= ALU_WB;
-                        reg_write_s  <= '1';
-
-                    WHEN OPCODE_BEQ =>
-                        next_state <= BRANCH;
+                    
+                    WHEN ADD =>
+                        next_state   <= ALU_WB; -- The next state will be the writeback state
+                        alu_src_a_s  <= "10";   -- Need to use Register 1
+                        alu_src_b_s  <= "00";   -- And Register 2
+                        alu_ctrl_s   <= "100";  -- ALU Control Code for ADD is 011
+                        result_src_s <= "01";   -- We need the output from the ALU
+                        reg_write_s  <= '1';    -- We need to write the result to a register
+                    
+                    -- NEW INSTRUCTION: SUB    
+                    WHEN SUB =>
+                        next_state   <= ALU_WB; -- The next state will be the writeback state
+                        alu_src_a_s  <= "10";   -- Need to use Register 1
+                        alu_src_b_s  <= "00";   -- And Register 2
+                        alu_ctrl_s   <= "101";  -- ALU Control Code for SUB is 011
+                        result_src_s <= "01";   -- We need the output from the ALU
+                        reg_write_s  <= '1';    -- We need to write the result to a register  
+                    
+                    
+                    WHEN BEQ =>
+                        next_state   <= BRANCH;
                         alu_src_a_s  <= "10";
                         alu_src_b_s  <= "00";
                         alu_ctrl_s   <= "101";
                         result_src_s <= "00";
-                        pc_write_s <= zero_flag;
-                    -- MODIFIED
+                        pc_write_s   <= zero_flag;
+                        
+                    -- NEW INSTRUCTION: BNE    
+                    WHEN BNE =>  
+                        next_state   <= BRANCH;
+                        alu_src_a_s  <= "10";           -- Need to use register 1
+                        alu_src_b_s  <= "00";           -- And Register 2
+                        alu_ctrl_s   <= "101";          -- Use subtraction to compare (101 ALU opcode)
+                        result_src_s <= "00";           -- Will need the result from ALU register (the jump address)
+                        pc_write_s   <= NOT(zero_flag); -- The PC will be written if the zero flag is not raised
+                    
                     -- NEW INSTRUCTION: XOR
-                    WHEN OPCODE_XOR =>
-                        next_state <= ALU_WB;   -- The next state will be the writeback state
-                        alu_src_a_s <= "10";    -- Need to use Register 1
-                        alu_src_b_s <= "00";    -- And Register 2
-                        alu_ctrl_s <= "011";    -- ALU Control Code for XOR is 011
+                    WHEN XORR =>
+                        next_state   <= ALU_WB; -- The next state will be the writeback state
+                        alu_src_a_s  <= "10";   -- Need to use Register 1
+                        alu_src_b_s  <= "00";   -- And Register 2
+                        alu_ctrl_s   <= "011";  -- ALU Control Code for XOR is 011
                         result_src_s <= "01";   -- We need the output from the ALU
-                        reg_write <= '1';       -- We need to write the result to a register
+                        reg_write_s  <= '1';    -- We need to write the result to a register
                     
                     -- NEW INSTRUCTION: SLLI    
-                    WHEN OPCODE_SLLI =>     
-
+                    WHEN SLLI =>     
+                        next_state   <= ALU_WB; -- The next stage will be the writeback state
+                        alu_src_a_s  <= "10";   -- Will need to shift the register value
+                        alu_src_b_s  <= "01";   -- We use an extended immediate value
+                        alu_ctrl_s   <= "110";  -- ALU control code for SLL is 110
+                        result_src_s <= "01";   -- We need to write this back to the register r1 
+                        reg_write_s  <= '1';    -- Write result back to register
                     -- NEW INSTRUCTION: SRLI    
-                    WHEN OPCODE_SRLI =>   
-
-                    -- NEW INSTRUCTION: ADDI    
-                    WHEN OPCODE_ADDI =>   
-
-                    -- NEW INSTRUCTION: SUB    
-                    WHEN OPCODE_SUB =>
-                    
-                    -- NEW INSTRUCTION: BNE    
-                    WHEN OPCODE_BNE =>   
-                
-                
+                    WHEN SRLI =>   
+                        next_state   <= ALU_WB; -- The next stage will be the writeback state
+                        alu_src_a_s  <= "10";   -- Will need to shift the register value
+                        alu_src_b_s  <= "01";   -- We use an extended immediate value
+                        alu_ctrl_s   <= "111";  -- ALU control code for SLR is 111
+                        result_src_s <= "01";   -- We need to write this back to the register r1 
+                        reg_write_s  <= '1';    -- Write result back to register
                         
-                    -- END OF MODIFIED
+                    -- NEW INSTRUCTION: ADDI    
+                    WHEN ADDI =>   
+                        next_state   <= ALU_WB; -- The next stage will be the writeback state
+                        alu_src_a_s  <= "10";   -- Will need to shift the register value
+                        alu_src_b_s  <= "01";   -- We use an extended immediate value
+                        alu_ctrl_s   <= "100";  -- ALU control code for ADD is 100
+                        result_src_s <= "01";   -- We need to write this back to the register r1 
+                        reg_write_s  <= '1';    -- Write result back to register
+                    
                     WHEN OTHERS =>
                         NULL;
                 END CASE;

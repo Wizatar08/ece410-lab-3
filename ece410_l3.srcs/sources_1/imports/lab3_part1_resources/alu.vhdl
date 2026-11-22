@@ -34,12 +34,14 @@ BEGIN
 
     WITH alu_ctrl SELECT
         alu_out <=
-        src_a AND src_b                                                             WHEN "001",
-        src_a OR src_b                                                              WHEN "010",
-        src_a XOR src_b                                                             WHEN "011",
-        STD_LOGIC_VECTOR(UNSIGNED(src_a) + UNSIGNED(src_b))                         WHEN "100",
-        STD_LOGIC_VECTOR(UNSIGNED(src_a) - UNSIGNED(src_b))                         WHEN "101",
-        STD_LOGIC_VECTOR(SHIFT_LEFT(UNSIGNED(src_a, TO_INTEGER(UNSIGNED(src_b)))))  WHEN "110",
+        src_a AND src_b                                                              WHEN "001",
+        src_a OR src_b                                                               WHEN "010",
+        src_a XOR src_b                                                              WHEN "011",
+        STD_LOGIC_VECTOR(UNSIGNED(src_a) + UNSIGNED(src_b))                          WHEN "100",
+        STD_LOGIC_VECTOR(UNSIGNED(src_a) - UNSIGNED(src_b))                          WHEN "101",
+        STD_LOGIC_VECTOR(SHIFT_LEFT(UNSIGNED(src_a), TO_INTEGER(UNSIGNED(src_b))))  WHEN "110",
+        STD_LOGIC_VECTOR(SHIFT_RIGHT(UNSIGNED(src_a), TO_INTEGER(UNSIGNED(src_b)))) WHEN "111",
+        
         (OTHERS => '0') WHEN OTHERS;
 
 END Behavioral;
