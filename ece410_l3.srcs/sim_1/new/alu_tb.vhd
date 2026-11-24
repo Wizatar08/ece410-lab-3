@@ -132,6 +132,37 @@ begin
         assert zero_flag = '1'
         report "Subtract to zero test case zero flag failed"
         severity error;
+        
+        wait for clk_period / 2;
+        
+        alu_ctrl <= "110"; -- Left Shift Logical
+        src_a <= x"FFFFFFFF";
+        src_b <= x"00000004";
+        
+        wait for clk_period / 2;
+        
+        assert result = x"FFFFFFF0"
+        report "LSL test case result failed"
+        severity error;
+        assert zero_flag = '0'
+        report "LSL test case zero flag failed"
+        severity error;
+        
+        wait for clk_period / 2;
+        
+        alu_ctrl <= "111"; -- Right Shift Logical
+        src_a <= x"FFFFFFFF";
+        src_b <= x"00000004";
+        
+        wait for clk_period / 2;
+        
+        assert result = x"0FFFFFFF"
+        report "LSL test case result failed"
+        severity error;
+        assert zero_flag = '0'
+        report "RSL test case zero flag failed"
+        severity error;
+        
                 
         wait;
     
