@@ -15,6 +15,7 @@
 LIBRARY IEEE;
 USE IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
+USE work.multi_cycle_pkg.ALL;
 
 ENTITY multi_cycle_controller IS
     PORT (
@@ -34,7 +35,8 @@ ENTITY multi_cycle_controller IS
         imm_sel     : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
         alu_src_a   : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
         alu_src_b   : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
-        alu_ctrl    : OUT STD_LOGIC_VECTOR(2 DOWNTO 0)
+        alu_ctrl    : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+        instr_code  : OUT instr
     );
 END multi_cycle_controller;
 
@@ -43,7 +45,7 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
     -- State and Instruction Type Definitions
     --------------------------------------------------------------------------
-    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP);
+--    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP);
     TYPE instruction_type IS (U, J, I, S, B, R);
     TYPE state_type IS (
         RESET_INIT,
@@ -126,6 +128,7 @@ BEGIN
     alu_src_b  <= alu_src_b_s;
     alu_ctrl   <= alu_ctrl_s;
     output_en  <= '1';
+    instr_code <= instruction;
 
     --------------------------------------------------------------------------
     -- Instruction decoding and immediate selection
@@ -201,6 +204,20 @@ BEGIN
 
     --------------------------------------------------------------------------
     -- Combinational process: next state and control signal logic
+    -- 
+    -- Note the implemented instructions and the amount of clock cycles it takes for processing:
+    -- LW - 5 Cycles (FETCH => DECODE => MEM_ADDR => MEM_READ => MEM_WB)
+    -- SW - 4 Cycles (FETCH => DECODE => MEM_ADDR => MEM_W)
+    -- ADD - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- SUB - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- XOR - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- ADDI - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- SLLI - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- SRLI - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- BNE - 3 Cycles (FETCH => DECODE => BRANCH)
+    -- BEQ - 3 Cycles (FETCH => DECODE => BRANCH)
+    --
+    -- Also note that on TB simulation for system, the last cycle for all isntructions is the PC increment
     --------------------------------------------------------------------------
     PROCESS (current_state, op_code, instruction, zero_flag)
     BEGIN

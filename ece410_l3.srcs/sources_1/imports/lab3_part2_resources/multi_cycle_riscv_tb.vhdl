@@ -13,15 +13,17 @@
 LIBRARY IEEE;
 USE IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
+USE work.multi_cycle_pkg.ALL;
 
 ENTITY multi_cycle_riscv_tb IS
 END ENTITY;
 
 ARCHITECTURE tb OF multi_cycle_riscv_tb IS
 
-    SIGNAL clock  : STD_LOGIC                     := '0';
-    SIGNAL reset  : STD_LOGIC                     := '0';
-    SIGNAL result : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL clock        : STD_LOGIC                     := '0';
+    SIGNAL reset        : STD_LOGIC                     := '0';
+    SIGNAL result       : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
+    SIGNAL instr_code   : instr;
 
 BEGIN
 
@@ -29,7 +31,8 @@ BEGIN
         PORT MAP(
             clock  => clock,
             reset  => reset,
-            result => result
+            result => result,
+            instr_code => instr_code
         );
 
     PROCESS IS BEGIN

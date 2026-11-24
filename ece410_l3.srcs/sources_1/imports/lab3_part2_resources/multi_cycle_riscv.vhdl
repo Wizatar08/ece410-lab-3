@@ -13,12 +13,14 @@
 LIBRARY IEEE;
 USE IEEE.STD_LOGIC_1164.ALL;
 USE IEEE.NUMERIC_STD.ALL;
+USE work.multi_cycle_pkg.ALL;
 
 ENTITY multi_cycle_riscv IS
     PORT (
         clock  : IN STD_LOGIC;
         reset  : IN STD_LOGIC;
-        result : OUT STD_LOGIC_VECTOR(31 DOWNTO 0)
+        result : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+        instr_code : OUT instr
     );
 END ENTITY;
 
@@ -81,6 +83,7 @@ BEGIN
             imm_sel     => imm_sel,
             alu_src_a   => alu_src_a,
             alu_src_b   => alu_src_b,
-            alu_ctrl    => alu_ctrl
+            alu_ctrl    => alu_ctrl,
+            instr_code => instr_code
         );
 END structural;
