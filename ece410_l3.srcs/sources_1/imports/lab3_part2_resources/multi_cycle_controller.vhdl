@@ -56,7 +56,8 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
         MEM_WB,
         ALU_WB,
         MEM_W,
-        BRANCH
+        BRANCH,
+        STOP_HALT
     );
 
     SIGNAL current_state, next_state : state_type := RESET_INIT;
@@ -72,6 +73,7 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     CONSTANT OPCODE_RTYPE   : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0110011";
     CONSTANT OPCODE_BRANCH  : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1100011";
     CONSTANT OPCODE_IMM     : STD_LOGIC_VECTOR(6 DOWNTO 0) := "0010011";
+    CONSTANT OPCODE_HALT    : STD_LOGIC_VECTOR(6 DOWNTO 0) := "1111111";
     
     -- WILL BE PERFORMING TEA (Tiny Encryption Algorithm) For PART 3, 
     -- For the assembly program use the add immediate to add the delta.
@@ -138,6 +140,8 @@ BEGIN
         instruction <= NOP;
         
         CASE op_code IS
+            WHEN OPCODE_HALT =>
+                instruction <= HALT;
         
             WHEN OPCODE_LW =>
                 instruction <= LW;
@@ -202,23 +206,24 @@ BEGIN
         END IF;
     END PROCESS;
 
-    --------------------------------------------------------------------------
+    ----------------------------------------------------------------------------------------------------------------------
     -- Combinational process: next state and control signal logic
     -- 
     -- Note the implemented instructions and the amount of clock cycles it takes for processing:
-    -- LW - 5 Cycles (FETCH => DECODE => MEM_ADDR => MEM_READ => MEM_WB)
-    -- SW - 4 Cycles (FETCH => DECODE => MEM_ADDR => MEM_W)
-    -- ADD - 3 Cycles (FETCH => DECODE => ALU_WB)
-    -- SUB - 3 Cycles (FETCH => DECODE => ALU_WB)
-    -- XOR - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- LW   - 5 Cycles (FETCH => DECODE => MEM_ADDR => MEM_READ => MEM_WB)
+    -- SW   - 4 Cycles (FETCH => DECODE => MEM_ADDR => MEM_W)
+    -- ADD  - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- SUB  - 3 Cycles (FETCH => DECODE => ALU_WB)
+    -- XOR  - 3 Cycles (FETCH => DECODE => ALU_WB)
     -- ADDI - 3 Cycles (FETCH => DECODE => ALU_WB)
     -- SLLI - 3 Cycles (FETCH => DECODE => ALU_WB)
     -- SRLI - 3 Cycles (FETCH => DECODE => ALU_WB)
-    -- BNE - 3 Cycles (FETCH => DECODE => BRANCH)
-    -- BEQ - 3 Cycles (FETCH => DECODE => BRANCH)
+    -- BNE  - 3 Cycles (FETCH => DECODE => BRANCH)
+    -- BEQ  - 3 Cycles (FETCH => DECODE => BRANCH)
+    -- HALT - 3 Cycles (FETCH => DECODE => STOP_HALT) **Best case scenario where reset signal is applied right away.
     --
-    -- Also note that on TB simulation for system, the last cycle for all isntructions is the PC increment
-    --------------------------------------------------------------------------
+    -- Also note that on TB simulation for system, the last cycle for all isntructions is the PC increment (In System TB)
+    ----------------------------------------------------------------------------------------------------------------------
     PROCESS (current_state, op_code, instruction, zero_flag)
     BEGIN
         -- Default control signal values
@@ -260,6 +265,18 @@ BEGIN
             -- We prep all the signals for the execution stage here.
             WHEN DECODE =>
                 CASE instruction IS
+                    -- NEW ISNTRUCTION: HALT
+                    WHEN HALT =>
+                        -- When in HALT, must wait until "reset' input signal goes high
+                        -- Otherwise will stay in its execution state? Cannot progress past or else PC is incremented and then looking at next instruction.
+--                        if reset = '1' then
+--                            next_state <= STOP_HALT;
+--                        end if;
+                        
+                        -- REVISED: Dont do anything in this state, when reset is applied, go to
+                        -- state RESET_INIT where PC will be incremented so dont have to go to STOP_HALT
+                    
+                    
                     WHEN LW | SW =>
                         next_state   <= MEM_ADR;
                         alu_src_a_s  <= "10";
@@ -361,7 +378,7 @@ BEGIN
                 result_src_s <= "10";
                 reg_write_s  <= '1';
 
-            WHEN MEM_WB | ALU_WB | MEM_W | BRANCH =>
+            WHEN MEM_WB | ALU_WB | MEM_W | BRANCH | STOP_HALT =>
                 next_state    <= FETCH;
                 ir_write_s    <= '1';
                 pc_write_s    <= '1';
