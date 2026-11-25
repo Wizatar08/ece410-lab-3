@@ -51,40 +51,42 @@ BEGIN
     
     halt_test : PROCESS IS BEGIN
         reset <= '1';
-        WAIT FOR 1 ns;
+        WAIT FOR 2 ns;
         reset <= '0';
-        WAIT FOR 1 ns;
+        WAIT FOR 2 ns;
         
         -- Go through the first 12 cycles (the first 2 LW instructions = 10 Cycles)
         -- The halt instruction needs to be decoded so from FETCH => DECODE, 2 cycles
         FOR i IN 0 TO 11 LOOP
             clock <= '1';
-            WAIT FOR 2 ns;
+            WAIT FOR 4 ns;
             clock <= '0';
-            WAIT FOR 2 ns;
+            WAIT FOR 4 ns;
         END LOOP;
         
         -- Will encounter a HALT instruction next, wait for 5 Cycles
-        -- Should observe that the PC does not change (the output)
+        -- Should observe that the PC does not change or the output
         FOR i IN 0 to 4 LOOP
             clock <= '1';
-            WAIT FOR 2 ns;
+            WAIT FOR 4 ns;
             clock <= '0';
-            WAIT FOR 2 ns;
+            IF i /= 4 then
+                WAIT FOR 4 ns;
+            END IF;
         END LOOP;
         
         -- Apply reset signal to stop HALT instruction
         reset <= '1';
-        WAIT FOR 1 ns;
+        WAIT FOR 2 ns;
         reset <= '0';
-        WAIT FOR 1 ns;
+        WAIT FOR 2 ns;
         
         -- Loop for the rest of the instructions, 34 Cycles remaining
         FOR i IN 0 TO 33 LOOP
             clock <= '1';
-            WAIT FOR 2 ns;
+            WAIT FOR 4 ns;
             clock <= '0';
-            WAIT FOR 2 ns;
+            WAIT FOR 4 ns;
         END LOOP;
             
         
