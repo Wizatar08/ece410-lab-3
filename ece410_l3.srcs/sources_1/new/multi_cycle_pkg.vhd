@@ -14,5 +14,18 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 package multi_cycle_pkg is
-    type instr is (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP, HALT);
+    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP, HALT);
+    
+    TYPE state_type IS (
+        RESET_INIT,
+        FETCH,
+        DECODE,
+        MEM_ADR,
+        MEM_READ,
+        MEM_WB,
+        ALU_WB,
+        MEM_W,
+        BRANCH,
+        HALTED
+    );
 end package multi_cycle_pkg;

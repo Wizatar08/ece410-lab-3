@@ -36,7 +36,8 @@ ENTITY multi_cycle_controller IS
         alu_src_a   : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
         alu_src_b   : OUT STD_LOGIC_VECTOR(1 DOWNTO 0);
         alu_ctrl    : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
-        instr_code  : OUT instr
+        instr_code  : OUT instr;
+        cpu_state   : OUT state_type
     );
 END multi_cycle_controller;
 
@@ -47,18 +48,17 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
 --    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP);
     TYPE instruction_type IS (U, J, I, S, B, R);
-    TYPE state_type IS (
-        RESET_INIT,
-        FETCH,
-        DECODE,
-        MEM_ADR,
-        MEM_READ,
-        MEM_WB,
-        ALU_WB,
-        MEM_W,
-        BRANCH,
-        STOP_HALT
-    );
+--    TYPE state_type IS (
+--        RESET_INIT,
+--        FETCH,
+--        DECODE,
+--        MEM_ADR,
+--        MEM_READ,
+--        MEM_WB,
+--        ALU_WB,
+--        MEM_W,
+--        BRANCH,
+--    );
 
     SIGNAL current_state, next_state : state_type := RESET_INIT;
     SIGNAL instr_type : instruction_type;    
@@ -131,6 +131,7 @@ BEGIN
     alu_ctrl   <= alu_ctrl_s;
     output_en  <= '1';
     instr_code <= instruction;
+    cpu_state <= current_state;
 
     --------------------------------------------------------------------------
     -- Instruction decoding and immediate selection
@@ -268,13 +269,7 @@ BEGIN
                     -- NEW ISNTRUCTION: HALT
                     WHEN HALT =>
                         -- When in HALT, must wait until "reset' input signal goes high
-                        -- Otherwise will stay in its execution state? Cannot progress past or else PC is incremented and then looking at next instruction.
---                        if reset = '1' then
---                            next_state <= STOP_HALT;
---                        end if;
-                        
-                        -- REVISED: Dont do anything in this state, when reset is applied, go to
-                        -- state RESET_INIT where PC will be incremented so dont have to go to STOP_HALT
+                        next_state <= HALTED;
                     
                     
                     WHEN LW | SW =>
@@ -378,10 +373,16 @@ BEGIN
                 result_src_s <= "10";
                 reg_write_s  <= '1';
 
-            WHEN MEM_WB | ALU_WB | MEM_W | BRANCH | STOP_HALT =>
+            WHEN MEM_WB | ALU_WB | MEM_W | BRANCH =>
                 next_state    <= FETCH;
                 ir_write_s    <= '1';
                 pc_write_s    <= '1';
+            
+            WHEN HALTED =>
+                -- Halted state, dont increment PC and dont modify instruction register.
+                pc_write_s <= '0';
+                ir_write_s <= '0'; 
+
 
             WHEN OTHERS =>
                 next_state <= FETCH;

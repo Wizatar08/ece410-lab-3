@@ -24,15 +24,17 @@ ARCHITECTURE tb OF multi_cycle_riscv_tb IS
     SIGNAL reset        : STD_LOGIC                     := '0';
     SIGNAL result       : STD_LOGIC_VECTOR(31 DOWNTO 0) := (OTHERS => '0');
     SIGNAL instr_code   : instr;
+    SIGNAL cpu_state    : state_type;
 
 BEGIN
 
     DUT : ENTITY work.multi_cycle_riscv(structural)
         PORT MAP(
-            clock  => clock,
-            reset  => reset,
-            result => result,
-            instr_code => instr_code
+            clock       => clock,
+            reset       => reset,
+            result      => result,
+            instr_code  => instr_code,
+            cpu_state   => cpu_state
         );
 
 --    non_halt_test : PROCESS IS BEGIN

@@ -20,7 +20,9 @@ ENTITY multi_cycle_riscv IS
         clock  : IN STD_LOGIC;
         reset  : IN STD_LOGIC;
         result : OUT STD_LOGIC_VECTOR(31 DOWNTO 0);
-        instr_code : OUT instr
+        
+        instr_code : OUT instr;
+        cpu_state : OUT state_type
     );
 END ENTITY;
 
@@ -84,6 +86,8 @@ BEGIN
             alu_src_a   => alu_src_a,
             alu_src_b   => alu_src_b,
             alu_ctrl    => alu_ctrl,
-            instr_code => instr_code
+            
+            instr_code  => instr_code,
+            cpu_state   => cpu_state
         );
 END structural;
