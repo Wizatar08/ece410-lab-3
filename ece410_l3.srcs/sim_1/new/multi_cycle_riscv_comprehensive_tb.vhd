@@ -20,6 +20,7 @@ end multi_cycle_riscv_comprehensive_tb;
 architecture Behavioral of multi_cycle_riscv_comprehensive_tb is
     
     signal clock       : std_logic := '0';
+    signal clk_period  : time := 10 ns;
     signal reset       : std_logic := '0';
     signal result      : std_logic_vector(31 downto 0);
     signal instr_code  : instr;
@@ -89,63 +90,17 @@ BEGIN
             cpu_state   => cpu_state
         );
 
-    halt_test : process is begin
+    inf : process is begin
         reset <= '1';
-        WAIT FOR 2 ns;
+        wait for 1 ns;
         reset <= '0';
-        WAIT FOR 2 ns;
-        
-        -- Go through the first 12 cycles (the first 2 LW instructions = 10 Cycles)
-        -- The halt instruction needs to be decoded so from FETCH => DECODE, 2 cycles
-        FOR i IN 0 TO 11 LOOP
-            clock <= '1';
-            WAIT FOR 4 ns;
-            clock <= '0';
-            WAIT FOR 4 ns;
-        END LOOP;
-        
-        -- Will encounter a HALT instruction next, wait for 5 Cycles
-        -- Should observe that the PC does not change or the output
-        FOR i IN 0 to 4 LOOP
-            clock <= '1';
-            WAIT FOR 4 ns;
-            clock <= '0';
-            IF i /= 4 then
-                WAIT FOR 4 ns;
-            END IF;
-        END LOOP;
-        
-        -- Apply reset signal to stop HALT instruction
-        reset <= '1';
-        WAIT FOR 2 ns;
-        reset <= '0';
-        WAIT FOR 2 ns;
-        
-        -- Loop for the rest of the instructions, 34 Cycles remaining
-        FOR i IN 0 TO 33 LOOP
-            clock <= '1';
-            WAIT FOR 4 ns;
-            clock <= '0';
-            WAIT FOR 4 ns;
-        END LOOP;
-            
-        
-        WAIT;
-    end process halt_test;
-
-    --    non_halt_test : PROCESS IS BEGIN
-    --        reset <= '1';
-    --        WAIT FOR 1 ns;
-    --        reset <= '0';
-    --        WAIT FOR 1 ns;
-    --        FOR i IN 0 TO 40 LOOP
-    --            clock <= '1';
-    --            WAIT FOR 2 ns;
-    --            clock <= '0';
-    --            WAIT FOR 2 ns;
-    --        END LOOP;
-    --        WAIT;
-    --    END PROCESS non_halt_test;
-
+        wait for 1 ns;
+        wait;
+    end process inf;
+    
+    clk_inf : process is begin
+        wait for clk_period/2;
+        clock <= not(clock);
+    end process clk_inf;
 
 end Behavioral;
