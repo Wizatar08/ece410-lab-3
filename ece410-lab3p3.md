@@ -25,7 +25,7 @@ delta is a constant value derived from the golden ratio, this should not be chan
 We have 32 registers available for use.
 
 **Legend**
-x4 = 0
+```
 x5 = v0
 x6 = v1
 x7 = delta
@@ -38,9 +38,10 @@ x13 = 32
 x14 = sum
 x15 = intermediate 1
 x16 = intermediate 2
+```
 
 ## Detailed RISCV Code
-```arm
+```assembly
 addi x12, x0, 0                                         -- Ensure R12 set to 0 (counter, i)
 addi x14, x0, 0                                         -- Ensure R14 set to 0 (sum)
 addi x13, x13, 32                                       -- Add 32 to initialized register 9 (max count)

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="multi_cycle_riscv_comprehensive_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="multi_cycle_pkg" />
+            <top_module name="multi_cycle_riscv_comprehensive_tb" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="20,622.750 ns"></ZoomStartTime>
+      <ZoomEndTime time="20,739.451 ns"></ZoomEndTime>
+      <Cursor1Time time="20,699.650 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="140"></NameColumnWidth>
+      <ValueColumnWidth column_width="199"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="23" />
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/clock" type="logic">
+      <obj_property name="ElementShortName">clock</obj_property>
+      <obj_property name="ObjectShortName">clock</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/clk_period" type="other">
+      <obj_property name="ElementShortName">clk_period</obj_property>
+      <obj_property name="ObjectShortName">clk_period</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/datapath/pc" type="array">
+      <obj_property name="ElementShortName">pc[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pc[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/reset" type="logic">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/result" type="array">
+      <obj_property name="ElementShortName">result[31:0]</obj_property>
+      <obj_property name="ObjectShortName">result[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/datapath/dp_output_buffer/buffer_input" type="array">
+      <obj_property name="ElementShortName">buffer_input[31:0]</obj_property>
+      <obj_property name="ObjectShortName">buffer_input[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/instr_code" type="other">
+      <obj_property name="ElementShortName">instr_code</obj_property>
+      <obj_property name="ObjectShortName">instr_code</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/cpu_state" type="other">
+      <obj_property name="ElementShortName">cpu_state</obj_property>
+      <obj_property name="ObjectShortName">cpu_state</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/zero_flag" type="logic">
+      <obj_property name="ElementShortName">zero_flag</obj_property>
+      <obj_property name="ObjectShortName">zero_flag</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/adr_src" type="logic">
+      <obj_property name="ElementShortName">adr_src</obj_property>
+      <obj_property name="ObjectShortName">adr_src</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/pc_write" type="logic">
+      <obj_property name="ElementShortName">pc_write</obj_property>
+      <obj_property name="ObjectShortName">pc_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/ir_write" type="logic">
+      <obj_property name="ElementShortName">ir_write</obj_property>
+      <obj_property name="ObjectShortName">ir_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/mem_write" type="logic">
+      <obj_property name="ElementShortName">mem_write</obj_property>
+      <obj_property name="ObjectShortName">mem_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/reg_write" type="logic">
+      <obj_property name="ElementShortName">reg_write</obj_property>
+      <obj_property name="ObjectShortName">reg_write</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/funct7_bit5" type="logic">
+      <obj_property name="ElementShortName">funct7_bit5</obj_property>
+      <obj_property name="ObjectShortName">funct7_bit5</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/output_en" type="logic">
+      <obj_property name="ElementShortName">output_en</obj_property>
+      <obj_property name="ObjectShortName">output_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/result_src" type="array">
+      <obj_property name="ElementShortName">result_src[1:0]</obj_property>
+      <obj_property name="ObjectShortName">result_src[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/alu_src_a" type="array">
+      <obj_property name="ElementShortName">alu_src_a[1:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_src_a[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/alu_src_b" type="array">
+      <obj_property name="ElementShortName">alu_src_b[1:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_src_b[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/funct3" type="array">
+      <obj_property name="ElementShortName">funct3[2:0]</obj_property>
+      <obj_property name="ObjectShortName">funct3[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/imm_sel" type="array">
+      <obj_property name="ElementShortName">imm_sel[2:0]</obj_property>
+      <obj_property name="ObjectShortName">imm_sel[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/alu_ctrl" type="array">
+      <obj_property name="ElementShortName">alu_ctrl[2:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_ctrl[2:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/multi_cycle_riscv_comprehensive_tb/op_code" type="array">
+      <obj_property name="ElementShortName">op_code[6:0]</obj_property>
+      <obj_property name="ObjectShortName">op_code[6:0]</obj_property>
+   </wvobject>
+</wave_config>

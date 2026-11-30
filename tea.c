@@ -15,6 +15,7 @@ void encrypt (uint32_t v[2], const uint32_t k[4]) {
 
 int main()
 {
+
     uint32_t test[2] = {
         0xFEEDFACE,
         0xDEADBEEF
