@@ -25,10 +25,10 @@ architecture Behavioral of ext_unit is
 --    signal new_control_bits : STD_LOGIC_VECTOR(2 downto 0);
     signal sign_bit : STD_LOGIC;
     constant I_TYPE : std_logic_vector(2 downto 0) := "010";
-    constant U_TYPE : std_logic_vector(2 downto 0) := "011";
-    constant S_TYPE : std_logic_vector(2 downto 0) := "100";
-    constant B_TYPE : std_logic_vector(2 downto 0) := "101";
-    constant J_TYPE : std_logic_vector(2 downto 0) := "110";
+    constant U_TYPE : std_logic_vector(2 downto 0) := "000";
+    constant S_TYPE : std_logic_vector(2 downto 0) := "011";
+    constant B_TYPE : std_logic_vector(2 downto 0) := "100";
+    constant J_TYPE : std_logic_vector(2 downto 0) := "001";
 
     BEGIN
 
