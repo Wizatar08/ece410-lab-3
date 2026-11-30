@@ -16,26 +16,19 @@ use IEEE.STD_LOGIC_1164.ALL;
 entity ext_unit is
     Port ( instr : in STD_LOGIC_VECTOR (24 downto 0);
            imm_sel : in STD_LOGIC_VECTOR (2 downto 0);
---           parity_bit : in STD_LOGIC;
            imm_ext : out STD_LOGIC_VECTOR (31 downto 0));
 end ext_unit;
 
 architecture Behavioral of ext_unit is
 
---    signal new_control_bits : STD_LOGIC_VECTOR(2 downto 0);
     signal sign_bit : STD_LOGIC;
     constant I_TYPE : std_logic_vector(2 downto 0) := "010";
-    constant U_TYPE : std_logic_vector(2 downto 0) := "011";
-    constant S_TYPE : std_logic_vector(2 downto 0) := "100";
-    constant B_TYPE : std_logic_vector(2 downto 0) := "101";
-    constant J_TYPE : std_logic_vector(2 downto 0) := "110";
+    constant U_TYPE : std_logic_vector(2 downto 0) := "000";
+    constant S_TYPE : std_logic_vector(2 downto 0) := "011";
+    constant B_TYPE : std_logic_vector(2 downto 0) := "100";
+    constant J_TYPE : std_logic_vector(2 downto 0) := "001";
 
     BEGIN
-
-        -- Find the correct control bits, invert if parity bit = 1
---        new_control_bits(0) <= (not control_bits(0)) when parity_bit = '1' else control_bits(0);
---        new_control_bits(1) <= (not control_bits(1)) when parity_bit = '1' else control_bits(1);
---        new_control_bits(2) <= (not control_bits(2)) when parity_bit = '1' else control_bits(2);
 
         extend_case: PROCESS(imm_sel, instr)
             variable sign_bit_int : std_logic;
@@ -43,8 +36,6 @@ architecture Behavioral of ext_unit is
             sign_bit_int := instr(24);
 
             CASE imm_sel IS
---                when "000" =>
---                    imm_ext <= (others => '0');
                 when I_TYPE =>
                     imm_ext <= (31 downto 12 => sign_bit_int) & instr(24 downto 13);
                 when U_TYPE =>
