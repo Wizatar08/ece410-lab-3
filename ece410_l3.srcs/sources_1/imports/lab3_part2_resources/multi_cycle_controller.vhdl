@@ -129,7 +129,6 @@ BEGIN
     alu_src_a  <= alu_src_a_s;
     alu_src_b  <= alu_src_b_s;
     alu_ctrl   <= alu_ctrl_s;
-    output_en  <= '1';
     instr_code <= instruction;
     cpu_state <= current_state;
 
@@ -231,6 +230,7 @@ BEGIN
         -- Instruction register and program counter updates
         pc_write_s   <= '0';
         ir_write_s   <= '0';
+        output_en  <= '0';
 
         -- Memory and register file write controls
         mem_write_s  <= '0';
@@ -270,7 +270,7 @@ BEGIN
                     WHEN HALT =>
                         -- When in HALT, must wait until "reset' input signal goes high
                         next_state <= HALTED;
-                    
+                        output_en  <= '1';
                     
                     WHEN LW | SW =>
                         next_state   <= MEM_ADR;
@@ -382,7 +382,7 @@ BEGIN
                 -- Halted state, dont increment PC and dont modify instruction register.
                 pc_write_s <= '0';
                 ir_write_s <= '0'; 
-
+                output_en  <= '1';
 
             WHEN OTHERS =>
                 next_state <= FETCH;
