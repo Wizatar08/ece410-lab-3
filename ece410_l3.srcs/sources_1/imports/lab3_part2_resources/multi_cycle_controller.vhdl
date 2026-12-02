@@ -46,19 +46,7 @@ ARCHITECTURE behavioral OF multi_cycle_controller IS
     --------------------------------------------------------------------------
     -- State and Instruction Type Definitions
     --------------------------------------------------------------------------
---    TYPE instr IS (LW, SW, ADD, SUB, BEQ, BNE, ADDI, SLLI, SRLI, XORR, NOP);
     TYPE instruction_type IS (U, J, I, S, B, R);
---    TYPE state_type IS (
---        RESET_INIT,
---        FETCH,
---        DECODE,
---        MEM_ADR,
---        MEM_READ,
---        MEM_WB,
---        ALU_WB,
---        MEM_W,
---        BRANCH,
---    );
 
     SIGNAL current_state, next_state : state_type := RESET_INIT;
     SIGNAL instr_type : instruction_type;    
@@ -129,7 +117,6 @@ BEGIN
     alu_src_a  <= alu_src_a_s;
     alu_src_b  <= alu_src_b_s;
     alu_ctrl   <= alu_ctrl_s;
-    --output_en  <= '0';
     instr_code <= instruction;
     cpu_state <= current_state;
 
@@ -267,7 +254,7 @@ BEGIN
             -- We prep all the signals for the execution stage here.
             WHEN DECODE =>
                 CASE instruction IS
-                    -- NEW ISNTRUCTION: HALT
+                    -- NEW INSTRUCTION: HALT
                     WHEN HALT =>
                         -- When in HALT, must wait until "reset' input signal goes high
                         next_state <= HALTED;
