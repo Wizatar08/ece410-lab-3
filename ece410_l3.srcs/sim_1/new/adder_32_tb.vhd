@@ -39,22 +39,22 @@ architecture Behavioral of adder_32_tb is
             assert (unsigned(sum) = to_unsigned(901060,32)) report "TV 2: Failure" severity error;
             
             report "TV3";
-            operand_a <= std_logic_vector(to_unsigned(654214, 32));
-            operand_b <= std_logic_vector(to_unsigned(8432128, 32));
+            operand_a <= x"FFFFFFFF";
+            operand_b <= x"00000001";
             wait for clk_period;
-            assert (unsigned(sum) = to_unsigned(9086342,32)) report "TV 3: Failure" severity error;
+            assert sum = x"00000000" report "TV 3: Failure" severity error;
             
             report "TV4";
-            operand_a <= std_logic_vector(to_unsigned(984545, 32));
-            operand_b <= std_logic_vector(to_unsigned(2164588, 32));
+            operand_a <= x"FF00FF00";
+            operand_b <= x"00FF00FF";
             wait for clk_period;
-            assert (unsigned(sum) = to_unsigned(3149133,32)) report "TV 4: Failure" severity error;
+            assert sum = x"FFFFFFFF" report "TV 4: Failure" severity error;
             
             report "TV5";
-            operand_a <= std_logic_vector(to_unsigned(2168321, 32));
-            operand_b <= std_logic_vector(to_unsigned(6546321, 32));
+            operand_a <= x"7777FFFF";
+            operand_b <= x"11110001";
             wait for clk_period;
-            assert (unsigned(sum) = to_unsigned(8714642,32)) report "TV 5: Failure" severity error;
+            assert sum = x"88890000" report "TV 5: Failure" severity error;
             
             report "TV6";
             operand_a <= std_logic_vector(to_unsigned(1564689132, 32));
